@@ -1,0 +1,105 @@
+name: GDJT OpenWrt and Windows Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install validation tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y busybox shellcheck nodejs
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.9'
+      - name: Run Python 3.9 router & plugin tests
+        run: |
+          PYTHONPATH=server python3 -B -m unittest tests/test_router.py tests/test_plugin.py -v
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Install Windows capture deps for h11/TLS tests on Linux
+        run: uv pip install --system cryptography==51.0.1 h11==0.16.0
+      - name: Run full check script
+        run: bash scripts/check.sh
+
+  build-openwrt:
+    needs: test-linux
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install SDK build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential gawk gettext libncurses-dev zstd curl python3
+      - name: Build luci-app-gdjt ipk
+        env:
+          BUILD_UPGRADE_FIXTURE: '1'
+        run: bash scripts/build-openwrt.sh 24.10.8 "$RUNNER_TEMP/openwrt" dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: openwrt-ipk
+          path: dist/
+          if-no-files-found: error
+
+  smoke-openwrt-2102:
+    needs: build-openwrt
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: openwrt-ipk
+          path: dist
+      - name: Install QEMU
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends qemu-system-x86
+      - name: Run OpenWrt 21.02.7 QEMU VM smoke & renewal E2E
+        run: |
+          shopt -s failglob
+          bash scripts/smoke-openwrt.sh 21.02.7 "$RUNNER_TEMP/openwrt" \
+            dist/*.ipk dist/upgrade/*.ipk logs
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: openwrt-smoke-logs
+          path: logs
+
+  build-windows:
+    needs: test-linux
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Test & package GDJT-Renew.exe
+        shell: pwsh
+        run: ./scripts/build-windows.ps1 -OutDir dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows-renew
+          path: dist/GDJT-Renew.exe
+          if-no-files-found: error

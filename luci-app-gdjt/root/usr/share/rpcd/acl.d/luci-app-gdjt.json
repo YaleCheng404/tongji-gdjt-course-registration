@@ -1,0 +1,17 @@
+{
+    "luci-app-gdjt": {
+        "description": "Configure Tongji GDJT auto-registration and manage lecture session",
+        "read": {
+            "uci": ["gdjt"],
+            "ubus": {
+                "gdjt": ["status", "lectures", "records", "logs"]
+            }
+        },
+        "write": {
+            "uci": ["gdjt"],
+            "ubus": {
+                "gdjt": ["check_session", "scan_now", "import_session"]
+            }
+        }
+    }
+}

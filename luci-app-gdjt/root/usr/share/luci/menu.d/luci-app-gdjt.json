@@ -1,0 +1,11 @@
+{
+    "admin/services/gdjt": {
+        "title": "同济高等讲堂",
+        "order": 85,
+        "action": { "type": "view", "path": "gdjt" },
+        "depends": {
+            "acl": ["luci-app-gdjt"],
+            "uci": { "gdjt": { "@gdjt": true } }
+        }
+    }
+}

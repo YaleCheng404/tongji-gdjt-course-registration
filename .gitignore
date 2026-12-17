@@ -1,0 +1,15 @@
+# 敏感与运行态文件
+state/
+logs/
+backups/
+*.db
+__pycache__/
+*.pyc
+.venv-win/
+.DS_Store
+
+# 构建产物与打包缓存
+dist/
+build/
+*.spec
+luci-app-gdjt/pycore/

@@ -1,0 +1,14 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+
+case "$#:${1-}:${2-}" in
+    1:list:)
+        printf '%s\n' '{"status":{},"lectures":{},"records":{},"logs":{},"check_session":{},"scan_now":{},"import_session":{"payload":{}}}'
+        ;;
+    2:call:status|2:call:lectures|2:call:records|2:call:logs|2:call:check_session|2:call:scan_now|2:call:import_session)
+        PYTHONPATH=/usr/lib/gdjt exec /usr/bin/python3 -B /usr/lib/gdjt/gdjt_service.py rpc "$2"
+        ;;
+    *)
+        exit 1
+        ;;
+esac

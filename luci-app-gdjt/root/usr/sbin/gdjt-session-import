@@ -1,0 +1,8 @@
+#!/usr/bin/python3 -B
+import sys
+
+sys.path.insert(0, "/usr/lib/gdjt")
+from gdjt_service import cli_import_session
+
+if __name__ == "__main__":
+    raise SystemExit(cli_import_session())
