@@ -49,6 +49,8 @@ bash scripts/smoke-openwrt.sh 21.02.7 ~/.cache/openwrt \
 .\scripts\build-windows.ps1
 ```
 
-## 原创声明与许可证
+## 许可证与原创致谢
 
-本项目基于 **ZhuoerYu** 原创设计并实现的同济高等讲堂自动报名核心开发（2025–2026，MIT 许可证）。二次开发或分发请保留原作者出处与 [LICENSE](LICENSE) 全文。
+本项目整体采用 **GNU General Public License v3.0（GPL-3.0）** 许可证发布，详见 [LICENSE](LICENSE)。
+
+部分核心报名逻辑衍生自 **ZhuoerYu** 原创的同济高等讲堂自动报名项目（2025–2026，MIT 许可证），其原始版权与 MIT 许可声明已完整保留在 [NOTICE](NOTICE) 中。

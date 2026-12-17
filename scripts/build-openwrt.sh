@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-only
 set -euo pipefail
 
 if [[ $# != 3 ]]; then
@@ -34,7 +34,7 @@ done
 
 name=luci-app-gdjt
 cp -R "$repo/$name" package/
-cp "$repo/LICENSE" "package/$name/"
+cp "$repo/LICENSE" "$repo/NOTICE" "package/$name/"
 mkdir -p "package/$name/pycore"
 for mod in gdjt_client.py session.py gdjt_service.py; do
     install -m 0644 "$repo/server/$mod" "package/$name/pycore/$mod"

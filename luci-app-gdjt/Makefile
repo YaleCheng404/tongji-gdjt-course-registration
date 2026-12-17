@@ -1,11 +1,11 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-only
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=luci-app-gdjt
 PKG_VERSION:=1.0.0
 PKG_RELEASE:=1
-PKG_LICENSE:=MIT
-PKG_LICENSE_FILES:=LICENSE
+PKG_LICENSE:=GPL-3.0-only
+PKG_LICENSE_FILES:=LICENSE NOTICE
 
 include $(INCLUDE_DIR)/package.mk
 
@@ -14,7 +14,7 @@ define Package/luci-app-gdjt
   CATEGORY:=LuCI
   SUBMENU:=3. Applications
   TITLE:=Tongji Graduate Lecture Hall (GDJT) auto-registration
-  URL:=https://github.com/ZhuoerYu/tongji-gdjt-course-registration
+  URL:=https://github.com/YaleCheng404/tongji-gdjt-course-registration
   PKGARCH:=all
   DEPENDS:=+luci-base +python3-light +python3-urllib +python3-email +python3-openssl +python3-sqlite3 +python3-codecs +python3-logging +python3-multiprocessing +ca-bundle
 endef
